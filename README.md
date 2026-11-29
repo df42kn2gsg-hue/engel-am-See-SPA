@@ -1,56 +1,45 @@
-# ENGEL SPA – erster Projektstand
+[README.txt](https://github.com/user-attachments/files/35578446/README.txt)
+# ENGEL SPA – Website + Team-Editor
 
-Eigenständige SPA-Website für Hotel Engel am See. GitHub Pages dient als Hosting, Firebase/Firestore speichert Inhalte und Anfragen, Firebase Authentication schützt den Team-Bereich und EmailJS benachrichtigt die Rezeption.
+## Dateien
+- `index.html` – öffentliche SPA-Seite und Team-Dashboard
+- `app.js` – Firebase-Anbindung, Inhalte-Editor, Treatment-Anfragen
+- `firebase.js` – Verbindung zum bestehenden Firebase-Projekt
 
-## 1. GitHub
+## Einbau
+1. Im GitHub-Repository `engel-am-See-SPA` die drei Dateien `index.html`, `app.js` und `firebase.js` durch diese Version ersetzen.
+2. Committen und warten, bis GitHub Pages deployed hat.
+3. Team-Login öffnen: `https://df42kn2gsg-hue.github.io/engel-am-See-SPA/?team=1`
+4. Mit dem bestehenden Firebase-Auth-Teamkonto anmelden.
 
-1. Neues Repository `engel-spa` erstellen.
-2. Alle Dateien und Ordner aus diesem Paket hochladen.
-3. Unter **Settings → Pages** `Deploy from a branch` wählen, Branch `main`, Ordner `/root`.
-4. Die Website ist anschließend unter `https://DEIN-USERNAME.github.io/engel-spa/` erreichbar.
+## Was im Team-Bereich bearbeitbar ist
+- Startseite: Hero, Einleitung, Abschnittsüberschriften, Concierge-Text, Footer
+- SPA-Bereiche: hinzufügen, bearbeiten, entfernen
+- Treatments: Namen, Kategorie, Beschreibung, Dauer und Preis
+- FAQ & Informationen: hinzufügen, bearbeiten, entfernen
+- Concierge-Anfragen: ansehen und Status ändern
 
-## 2. Firebase
+## Firebase
+Die SPA verwendet dasselbe Firebase-Projekt wie die Gästemappe (`hotel-engel-am-see-gaestemappe`). Die Inhalte liegen unter `spa/content`, Anfragen unter `spaRequests`.
 
-1. Ein eigenes Firebase-Projekt für ENGEL SPA erstellen (empfohlen, damit die Gästemappe getrennt bleibt).
-2. Eine Web-App registrieren und die Konfiguration aus **Projekteinstellungen → Allgemein** in `js/firebase.js` eintragen.
-3. Authentication → Sign-in method → **E-Mail/Passwort** aktivieren.
-4. Unter Authentication einen Team-Benutzer anlegen.
-5. Firestore Database erstellen.
-6. Den Inhalt aus `firestore.rules` unter Firestore → Rules veröffentlichen.
+### Firestore Rules – vor Livegang prüfen
+Die folgenden Regeln sind ein Beispiel für die benötigte Zugriffstrennung. Bestehende Regeln der Gästemappe NICHT blind überschreiben. Diese Regeln müssen in die vorhandenen Regeln integriert werden, ohne bestehende Funktionen zu brechen:
 
-Die Firebase-Web-Konfiguration ist im Browser sichtbar. Das ist normal; Zugriffsschutz erfolgt durch Authentication und Firestore Security Rules. Die Regeln vor Livegang mit Firebase Emulator/Rules Playground testen und auf die tatsächlichen Teamrollen einschränken.
+```javascript
+match /spa/{document} {
+  allow read: if true;
+  allow write: if request.auth != null;
+}
+match /spaRequests/{requestId} {
+  allow create: if request.resource.data.keys().hasAll([
+    'treatment','requestedDate','guestName','room','privacyAccepted','status','createdAt'
+  ]) && request.resource.data.privacyAccepted == true;
+  allow read, update: if request.auth != null;
+  allow delete: if false;
+}
+```
 
-## 3. EmailJS
+Wichtig: Das obige Beispiel erlaubt jedem angemeldeten Firebase-Nutzer, SPA-Inhalte zu ändern. Für ein produktives Setup sollte der Zugriff auf eine dedizierte Admin-E-Mail oder ein Admin-Claim begrenzt werden. Falls eure bestehenden Regeln restriktiver sind, müssen sie entsprechend ergänzt werden.
 
-In `js/app.js` eintragen:
-- `EMAILJS_PUBLIC_KEY`
-- `EMAILJS_SERVICE_ID`
-- `EMAILJS_TEMPLATE_ID`
-- `RECEPTION_EMAIL`
-
-Das EmailJS-Template sollte mindestens diese Variablen verwenden:
-`{{to_email}}`, `{{request_id}}`, `{{treatment}}`, `{{requested_date}}`, `{{time_preference}}`, `{{alternative}}`, `{{guest_name}}`, `{{room}}`, `{{message}}`.
-
-Wichtig: Im EmailJS-Dashboard Empfänger/To-Feld fest auf die offizielle Rezeptionsadresse setzen und nicht ungeprüft vom Browser übergebene Empfänger akzeptieren. Die Platzhalter in `app.js` vor dem Livegang ersetzen.
-
-## 4. Vor Veröffentlichung zwingend erledigen
-
-- Beispiel-Treatments, Bilder, Texte, Dauer und Preise durch freigegebene Hotelinhalte ersetzen.
-- Datenschutzhinweis und Einwilligungstext mit dem Hotel/Datenschutzverantwortlichen abstimmen.
-- Firebase Rules und EmailJS-Versand testen.
-- Spam-/Missbrauchsschutz ergänzen (z. B. Firebase App Check, Rate Limiting oder serverseitige Vermittlung). Öffentliche Firestore-Create-Regeln allein sind kein vollständiger Spam-Schutz.
-- Keine Gesundheitsdetails oder sensiblen Angaben im Freitext abfragen.
-- E-Mail-Fehlerbehandlung: Eine Anfrage wird zuerst in Firestore gespeichert. Falls EmailJS anschließend fehlschlägt, bleibt sie im Team-Dashboard sichtbar.
-
-## 5. Aktueller Funktionsumfang
-
-- Eigenständige responsive SPA-Landingpage.
-- Treatment-Anfrage mit Wunschdatum, Tageszeit, Gastname, Zimmernummer und Nachricht.
-- Speicherung jeder Anfrage als eigener Firestore-Datensatz in `spaRequests`.
-- EmailJS-Benachrichtigung, sobald konfiguriert.
-- Teamzugang ausschließlich über URL-Parameter `?team`, Login via Firebase Authentication.
-- Team-Dashboard mit Anfrageliste und kleinem Editor für den Einleitungstext.
-
-Der Admin-Link `?team` ist nur eine Zugangsnavigation, keine Sicherheitsmaßnahme. Die eigentliche Sicherheit muss durch Firebase Authentication und Firestore Security Rules gewährleistet sein.
-
-Alle Treatments, Preise und Bilder im ersten Stand sind ausdrücklich Platzhalter.
+## Hinweis
+Der SPA Concierge speichert Anfragen in Firestore. Es wird in dieser Version KEINE automatische ASA- oder SHORE-Buchung ausgelöst. Die Rezeption prüft die Verfügbarkeit manuell und übernimmt bestätigte Termine in ASA.
