@@ -1,426 +1,100 @@
-
 <!doctype html>
 <html lang="de">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f5f0">
-
-  <title>ENGEL SPA · Hotel Engel am See</title>
-
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <!-- KORREKTER PFAD ZUR CSS-DATEI -->
-  <link rel="stylesheet" href="./style.css">
-
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#DEDCDD">
+<title>engel am See · SPA</title>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<style>
+:root{--gold:#96793A;--gold-dark:#6B5424;--cream:#DEDCDD;--paper:#F8F7F3;--ink:#3E4759;--muted:#767B85;--line:#D9D6D3;--soft:#EFEDE6;--white:#fff;--dryblood:#4A2F38;--shadow:0 18px 50px rgba(62,71,89,.12);--radius:18px;--font-heading:Georgia,serif;--font-body:Arial,Helvetica,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:95px}body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--font-body)}button,input,textarea,select{font:inherit}button{cursor:pointer}a{color:inherit}
+header{position:sticky;top:0;z-index:100;height:88px;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.header-inner{max-width:1180px;height:100%;margin:auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px;color:var(--gold-dark);text-decoration:none}.mark{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--gold);color:#fff;font:19px var(--font-heading)}.brand-text{display:flex;flex-direction:column;gap:4px}.brand-name{font:22px var(--font-heading);letter-spacing:1px}.brand-sub{font-size:9px;letter-spacing:2.5px;color:var(--muted)}.nav{display:flex;gap:8px}.nav a,.header-cta{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:9px 16px;text-decoration:none;font-size:13px}.nav a:hover,.nav a.active{background:var(--gold);border-color:var(--gold);color:#fff}.header-cta{border-color:var(--gold);color:var(--gold-dark)}.header-cta:hover{background:var(--gold);color:#fff}
+.page{max-width:1100px;margin:auto;background:var(--paper);min-height:calc(100vh - 88px);box-shadow:0 8px 40px rgba(62,71,89,.04)}.hero{min-height:510px;position:relative;display:flex;align-items:flex-end;overflow:hidden;background:linear-gradient(135deg,#262C38,#3E4759 60%,var(--gold-dark));background-size:cover;background-position:center}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,26,22,.58),rgba(28,26,22,.12)),linear-gradient(0deg,rgba(28,26,22,.35),transparent 65%)}.hero-content{width:100%;padding:76px 60px 58px;color:#fff;position:relative;z-index:2}.eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;margin:0 0 14px}.hero .eyebrow{color:#e4d5a9}.hero h1{max-width:800px;margin:0;font:400 54px/1.05 var(--font-heading)}.hero h1 i{color:#D9C078;font-weight:400}.hero-line{width:48px;height:2px;background:var(--gold);margin:22px 0}.hero p{max-width:600px;margin:0;font-size:16px;line-height:1.7;color:rgba(255,255,255,.92)}
+.quick{position:relative;z-index:5;margin:-24px 28px 0;background:var(--paper);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;display:grid;grid-template-columns:repeat(3,1fr)}.quick a{min-height:135px;padding:22px 18px;background:var(--paper);border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;transition:background .2s,transform .2s}.quick a:nth-child(3n){border-right:0}.quick a:nth-child(n+4){border-bottom:0}.quick a:hover{background:var(--soft);transform:translateY(-2px)}.quick .icon{width:40px;height:40px;margin-bottom:9px;border:1px solid #d8cda9;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold-dark);font-size:20px}.quick strong{font:400 19px var(--font-heading);margin-bottom:6px;text-align:center;color:var(--gold-dark)}.quick small{max-width:190px;color:var(--muted);font-size:12px;line-height:1.45;text-align:center}
+.intro{padding:68px 60px 45px;text-align:center}.intro .eyebrow{color:var(--gold-dark);margin-bottom:10px}.intro h2{margin:0 0 14px;font:400 34px var(--font-heading);color:var(--gold-dark)}.intro p{max-width:650px;margin:auto;color:var(--muted);line-height:1.7}.content{padding:0 42px 65px}.section{scroll-margin-top:95px;padding:56px 18px 10px}.section-head{margin-bottom:27px}.section-eyebrow{color:var(--gold-dark);font-size:10px;letter-spacing:3px;text-transform:uppercase;margin-bottom:8px}.section h2{margin:0 0 10px;font:400 34px var(--font-heading);color:var(--gold-dark)}.section-lead{max-width:650px;margin:0;color:var(--muted);line-height:1.65}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.card{padding:27px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);transition:transform .2s,box-shadow .2s}.card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(48,45,41,.08)}.card-icon{font-size:24px;color:var(--gold-dark);margin-bottom:15px}.card h3{margin:0 0 9px;font:400 22px var(--font-heading);color:var(--gold-dark)}.card p{margin:0 0 17px;color:var(--muted);line-height:1.65;font-size:14px}.meta{display:block;color:var(--gold-dark);font-size:12px;margin:0 0 15px}.cta{border:1px solid var(--gold);background:transparent;color:var(--gold-dark);border-radius:999px;padding:9px 15px;font-size:13px;text-decoration:none;display:inline-block}.cta:hover{background:var(--gold);color:#fff}
+.treatment-list{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.treatment{border:1px solid var(--line);border-radius:var(--radius);padding:24px;background:var(--paper)}.treatment-kicker{font-size:10px;letter-spacing:2px;color:var(--gold-dark);text-transform:uppercase}.treatment h3{font:400 22px var(--font-heading);color:var(--gold-dark);margin:10px 0}.treatment p{font-size:13px;line-height:1.65;color:var(--muted);min-height:62px}.duration{font-size:12px;color:var(--gold-dark)}
+.concierge-box{margin:65px 42px 0;padding:40px;background:var(--soft);border-radius:var(--radius);text-align:center}.concierge-box h2{font:400 32px var(--font-heading);color:var(--gold-dark);margin:0 0 12px}.concierge-box p{max-width:600px;margin:0 auto 22px;color:var(--muted);line-height:1.7}.primary{border:0;background:var(--gold);color:#fff;border-radius:999px;padding:12px 22px;font-size:13px}.primary:hover{background:var(--gold-dark)}.footer{margin-top:35px;padding:25px;text-align:center;background:var(--soft);color:var(--gold-dark);font-size:13px;letter-spacing:.3px}
+.modal{position:fixed;inset:0;z-index:500;background:rgba(35,32,27,.55);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:20px}.modal.open{display:flex}.modal-box{width:min(650px,100%);max-height:88vh;overflow:auto;background:var(--paper);border-radius:20px;box-shadow:0 25px 80px rgba(0,0,0,.25)}.modal-top{padding:25px 28px 18px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-between;gap:20px}.modal-top h2{margin:0;font:400 27px var(--font-heading);color:var(--gold-dark)}.close{width:34px;height:34px;border:1px solid var(--line);background:var(--paper);border-radius:50%;font-size:18px;color:var(--muted)}.modal-body{padding:25px 28px 30px}.modal-body>p{color:var(--muted);line-height:1.7}.request-form label{display:block;margin:0 0 15px;font-size:12px;color:var(--ink)}.request-form input:not([type=checkbox]),.request-form textarea,.request-form select{display:block;width:100%;margin-top:7px;border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff;color:var(--ink);font-size:13px}.request-form textarea{resize:vertical}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.consent{display:flex!important;align-items:flex-start;gap:9px;line-height:1.5;color:var(--muted)!important;font-size:11px!important}.consent input{margin-top:2px}.consent a{color:var(--gold-dark)}.form-feedback{font-size:12px;color:var(--gold-dark);line-height:1.6;min-height:18px}.form-footnote{font-size:11px;color:var(--muted);line-height:1.5}
+.admin-view{display:none;min-height:calc(100vh - 88px);background:var(--cream);padding:40px 24px 100px}.admin-wrap{max-width:1000px;margin:auto}.admin-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:24px}.admin-head h1{margin:0 0 8px;font:400 36px var(--font-heading);color:var(--gold-dark)}.admin-head p{margin:0;color:var(--muted)}.admin-status{font-size:12px;color:var(--gold-dark);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:9px 13px}.admin-tabs{display:flex;gap:8px;margin-bottom:26px;overflow-x:auto}.admin-tabs button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:10px 18px;font-size:13px}.admin-tabs button.active{background:var(--gold);border-color:var(--gold);color:#fff}.admin-panel{display:none}.admin-panel.active{display:block}.admin-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:28px;margin-bottom:20px;box-shadow:0 6px 20px rgba(48,45,41,.04)}.admin-card h2{margin:0 0 20px;font:400 26px var(--font-heading);color:var(--gold-dark)}.admin-card label{display:block;margin:0 0 14px;font-size:12px;color:var(--muted)}.admin-card input,.admin-card textarea{display:block;width:100%;margin-top:7px;border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff;color:var(--ink)}.admin-card textarea{min-height:100px}.admin-login{max-width:440px;margin:25px auto}.admin-login .primary{width:100%}.request-item{border-top:1px solid var(--line);padding:18px 0;display:grid;grid-template-columns:1fr auto;gap:12px}.request-item h3{font:400 20px var(--font-heading);color:var(--gold-dark);margin:0 0 7px}.request-item p{font-size:12px;line-height:1.65;color:var(--muted);margin:3px 0}.request-status{font-size:11px;padding:7px 10px;background:var(--soft);border-radius:999px;height:max-content}.muted{color:var(--muted);font-size:13px;line-height:1.6}[hidden]{display:none!important}
+@media(max-width:760px){header{height:74px}.header-inner{padding:0 15px}.brand-name{font-size:19px}.nav{gap:5px}.nav a{padding:8px 10px;font-size:11px}.header-cta{display:none}.hero{min-height:440px}.hero-content{padding:55px 25px 42px}.hero h1{font-size:39px}.hero p{font-size:14px}.quick{margin:-18px 14px 0;grid-template-columns:repeat(2,1fr)}.quick a{min-height:130px;padding:18px 10px}.quick a:nth-child(3n){border-right:1px solid var(--line)}.quick a:nth-child(2n){border-right:0}.quick a:nth-child(n+4){border-bottom:1px solid var(--line)}.quick a:nth-child(n+5){border-bottom:0}.quick strong{font-size:17px}.intro{padding:52px 25px 30px}.intro h2{font-size:29px}.content{padding:0 20px 50px}.section{padding:48px 5px 5px}.section h2{font-size:29px}.cards,.treatment-list{grid-template-columns:1fr}.card{padding:23px}.concierge-box{margin:50px 20px 0;padding:28px 22px}.form-row{grid-template-columns:1fr;gap:0}.admin-head{display:block}.request-item{grid-template-columns:1fr}.modal-body{padding:22px}.modal-top{padding:22px}}
+</style>
 </head>
-
 <body>
-
-  <header class="site-header">
-    <a class="wordmark" href="#home" aria-label="ENGEL SPA Startseite">
-      <span class="wordmark-main">ENGEL</span>
-      <span class="wordmark-sub">SPA · AM SEE</span>
-    </a>
-
-    <nav class="main-nav" aria-label="Hauptnavigation">
-      <a href="#experience">Der SPA</a>
-      <a href="#treatments">Treatments</a>
-      <a href="#concierge">Anfrage</a>
-    </nav>
-
-    <a class="header-cta" href="#concierge">
-      Treatment anfragen <span>↗</span>
-    </a>
-  </header>
-
-  <main id="guestView">
-
-    <section class="hero" id="home">
-      <div class="hero-image"></div>
-      <div class="hero-shade"></div>
-
-      <div class="hero-content">
-        <p class="eyebrow">HOTEL ENGEL AM SEE · WELLNESS</p>
-
-        <h1>Ein Moment nur<br><em>für Sie.</em></h1>
-
-        <p class="hero-copy">
-          Ankommen, loslassen und neue Energie finden.
-          Entdecken Sie Ihre persönliche Auszeit im ENGEL SPA.
-        </p>
-
-        <a class="light-button" href="#experience">
-          SPA entdecken <span>↓</span>
-        </a>
-      </div>
-
-      <div class="hero-note">
-        RUHE FINDEN. KRAFT SCHÖPFEN.
-      </div>
-    </section>
-
-    <section class="intro-section section-wrap" id="experience">
-      <p class="eyebrow gold">IHRE AUSZEIT AM BODENSEE</p>
-
-      <h2>Raum für Ruhe.<br><em>Zeit für Sie.</em></h2>
-
-      <p class="intro-text" id="spaIntro">
-        Gönnen Sie sich eine Pause vom Alltag.
-        Im ENGEL SPA stehen Entspannung, Wohlbefinden
-        und kleine Momente ganz für Sie im Mittelpunkt.
-      </p>
-
-      <div class="experience-grid">
-
-        <article class="experience-card experience-pool">
-          <div>
-            <span>01</span>
-            <h3>Wasser & Wärme</h3>
-            <p>Entdecken Sie unsere Wasser- und Wärmebereiche.</p>
-          </div>
-        </article>
-
-        <article class="experience-card experience-relax">
-          <div>
-            <span>02</span>
-            <h3>Ruhe & Rückzug</h3>
-            <p>Finden Sie Ihren persönlichen Ort zum Durchatmen.</p>
-          </div>
-        </article>
-
-        <article class="experience-card experience-care">
-          <div>
-            <span>03</span>
-            <h3>Pflege & Behandlung</h3>
-            <p>Momente der Aufmerksamkeit für Körper und Geist.</p>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
-    <section class="treatments-section" id="treatments">
-      <div class="section-wrap">
-
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow gold">ZEIT FÜR WOHLBEFINDEN</p>
-            <h2>Unsere <em>Treatments</em></h2>
-          </div>
-
-          <p>
-            Wählen Sie Ihre gewünschte Anwendung und senden
-            Sie uns Ihre Anfrage ganz unkompliziert.
-          </p>
-        </div>
-
-        <div class="treatment-grid" id="treatmentGrid">
-
-          <article class="treatment-card">
-            <div class="treatment-photo photo-massage"></div>
-            <div class="treatment-info">
-              <p class="eyebrow gold">MASSAGE</p>
-              <h3>Entspannungsmassage</h3>
-              <p>
-                Eine wohltuende Auszeit, um den Alltag
-                hinter sich zu lassen.
-              </p>
-              <span>Beispiel · 50 Min.</span>
-            </div>
-          </article>
-
-          <article class="treatment-card">
-            <div class="treatment-photo photo-face"></div>
-            <div class="treatment-info">
-              <p class="eyebrow gold">BEAUTY</p>
-              <h3>Gesichtsbehandlung</h3>
-              <p>
-                Pflegende Aufmerksamkeit für ein frisches Hautgefühl.
-              </p>
-              <span>Beispiel · 60 Min.</span>
-            </div>
-          </article>
-
-          <article class="treatment-card">
-            <div class="treatment-photo photo-body"></div>
-            <div class="treatment-info">
-              <p class="eyebrow gold">KÖRPER</p>
-              <h3>Körperritual</h3>
-              <p>
-                Ein entspannendes Pflegeerlebnis von Kopf bis Fuß.
-              </p>
-              <span>Beispiel · 75 Min.</span>
-            </div>
-          </article>
-
-        </div>
-
-        <p class="content-note">
-          Die dargestellten Anwendungen sind zunächst Platzhalter
-          und werden vor Veröffentlichung durch das tatsächliche
-          SPA-Angebot ersetzt.
-        </p>
-
-      </div>
-    </section>
-
-    <section class="concierge-section" id="concierge">
-
-      <div class="concierge-copy">
-        <p class="eyebrow">IHR ENGEL SPA CONCIERGE</p>
-
-        <h2>Ihre Auszeit.<br><em>Unser Anliegen.</em></h2>
-
-        <p>
-          Teilen Sie uns mit, welches Treatment Sie sich wünschen
-          und wann es Ihnen am besten passt. Unser Team prüft
-          die Möglichkeiten und meldet sich mit passenden
-          Terminvorschlägen bei Ihnen.
-        </p>
-
-        <p class="concierge-small">
-          Ihre Anfrage ist noch keine verbindliche Terminreservierung.
-        </p>
-      </div>
-
-      <form class="request-form" id="requestForm">
-
-        <div class="form-heading">
-          <p class="eyebrow gold">TREATMENT-ANFRAGE</p>
-          <h3>Was dürfen wir für Sie tun?</h3>
-        </div>
-
-        <label>
-          Gewünschtes Treatment <span>*</span>
-          <select id="treatment" name="treatment" required>
-            <option value="">Bitte auswählen</option>
-            <option>Entspannungsmassage</option>
-            <option>Gesichtsbehandlung</option>
-            <option>Körperritual</option>
-            <option>Ich bin noch unentschlossen</option>
-          </select>
-        </label>
-
-        <div class="form-row">
-          <label>
-            Wunschdatum <span>*</span>
-            <input type="date" id="date" name="date" required>
-          </label>
-
-          <label>
-            Bevorzugte Tageszeit
-            <select id="timePreference" name="timePreference">
-              <option value="Flexibel">Flexibel</option>
-              <option>Vormittags</option>
-              <option>Mittags</option>
-              <option>Nachmittags</option>
-              <option>Abends</option>
-            </select>
-          </label>
-        </div>
-
-        <label>
-          Alternative Wünsche oder Uhrzeit (optional)
-          <input
-            id="alternative"
-            name="alternative"
-            placeholder="z. B. auch am Folgetag möglich"
-          >
-        </label>
-
-        <div class="form-row">
-          <label>
-            Vor- und Nachname <span>*</span>
-            <input
-              id="guestName"
-              name="guestName"
-              autocomplete="name"
-              required
-            >
-          </label>
-
-          <label>
-            Zimmernummer <span>*</span>
-            <input
-              id="room"
-              name="room"
-              inputmode="numeric"
-              required
-            >
-          </label>
-        </div>
-
-        <label>
-          Weitere Wünsche (optional)
-          <textarea
-            id="message"
-            name="message"
-            rows="3"
-            placeholder="Gibt es etwas, das wir wissen sollten?"
-          ></textarea>
-        </label>
-
-        <label class="consent">
-          <input type="checkbox" id="privacy" required>
-
-          <span>
-            Ich bin einverstanden, dass meine Angaben zur
-            Bearbeitung dieser Anfrage verwendet werden.
-            <a href="#privacyNote">Datenschutzhinweis</a>.
-          </span>
-        </label>
-
-        <button class="dark-button" id="sendRequest" type="submit">
-          Anfrage senden <span>↗</span>
-        </button>
-
-        <p
-          class="form-feedback"
-          id="formFeedback"
-          role="status"
-          aria-live="polite"
-        ></p>
-
-        <p class="form-footnote">
-          Mit dem Absenden wird eine unverbindliche Anfrage
-          an unser Team übermittelt.
-        </p>
-
-      </form>
-    </section>
-
-    <section class="closing-section section-wrap">
-      <p class="eyebrow gold">HOTEL ENGEL AM SEE</p>
-
-      <h2>Gönnen Sie sich<br><em>einen Moment.</em></h2>
-
-      <a class="outline-button" href="#concierge">
-        Treatment anfragen <span>↗</span>
-      </a>
-    </section>
-
-    <section class="privacy-note section-wrap" id="privacyNote">
-      <strong>Datenschutzhinweis – Platzhalter</strong>
-      <p>
-        Vor dem Livegang muss hier die mit dem Hotel abgestimmte
-        Datenschutzerklärung zur Verarbeitung und Speicherung
-        von SPA-Anfragen hinterlegt werden.
-      </p>
-    </section>
-
-  </main>
-
-  <main id="adminView" class="admin-view" hidden>
-
-    <section class="admin-shell">
-
-      <div class="admin-top">
-        <div>
-          <p class="eyebrow gold">HOTEL ENGEL AM SEE</p>
-          <h1>ENGEL SPA <em>· Team</em></h1>
-        </div>
-
-        <button id="logoutButton" class="outline-button" hidden>
-          Abmelden
-        </button>
-      </div>
-
-      <div class="admin-login panel" id="loginPanel">
-        <h2>Team-Anmeldung</h2>
-
-        <p>
-          Dieser Bereich ist ausschließlich für das Hotelteam bestimmt.
-        </p>
-
-        <form id="loginForm">
-          <label>
-            E-Mail
-            <input type="email" id="loginEmail" autocomplete="username" required>
-          </label>
-
-          <label>
-            Passwort
-            <input type="password" id="loginPassword" autocomplete="current-password" required>
-          </label>
-
-          <button class="dark-button" type="submit">
-            Anmelden
-          </button>
-
-          <p class="form-feedback" id="loginFeedback" role="status"></p>
-        </form>
-      </div>
-
-      <div id="adminContent" hidden>
-
-        <div class="admin-tabs">
-          <button class="tab active" data-tab="requests">Anfragen</button>
-          <button class="tab" data-tab="content">Inhalte</button>
-        </div>
-
-        <section class="panel admin-panel" id="requestsPanel">
-
-          <div class="panel-heading">
-            <div>
-              <p class="eyebrow gold">EINGEHENDE ANFRAGEN</p>
-              <h2>SPA Concierge</h2>
-            </div>
-
-            <button class="outline-button" id="refreshRequests">
-              Aktualisieren
-            </button>
-          </div>
-
-          <div id="requestList">
-            <p class="muted">Anfragen werden geladen …</p>
-          </div>
-
-        </section>
-
-        <section class="panel admin-panel" id="contentPanel" hidden>
-
-          <p class="eyebrow gold">WEBSITE-INHALTE</p>
-          <h2>Startseite bearbeiten</h2>
-
-          <form id="contentForm">
-            <label>
-              Einleitung
-              <textarea id="editIntro" rows="4"></textarea>
-            </label>
-
-            <button class="dark-button" type="submit">
-              Änderungen speichern
-            </button>
-
-            <p class="form-feedback" id="contentFeedback" role="status"></p>
-          </form>
-
-          <p class="muted">
-            Die Treatment-Texte und Preise werden im nächsten
-            Ausbauschritt ebenfalls hier editierbar gemacht.
-          </p>
-
-        </section>
-
-      </div>
-
-    </section>
-
-  </main>
-
-  <footer class="site-footer">
-    <span class="footer-brand">ENGEL SPA</span>
-    <span>HOTEL ENGEL AM SEE</span>
-    <span>© <span id="year"></span></span>
-  </footer>
-
-  <!-- KORREKTER PFAD ZUR JAVASCRIPT-DATEI -->
-  <script type="module" src="./app.js"></script>
-
+<header id="siteHeader"><div class="header-inner">
+<a class="brand" href="#home"><span class="mark">e</span><span class="brand-text"><span class="brand-name">engel am See</span><span class="brand-sub">SPA · WELLNESS</span></span></a>
+<nav class="nav"><a href="#experience">SPA</a><a href="#treatments">Treatments</a><a href="#concierge">Anfrage</a></nav>
+<a class="header-cta" href="#concierge">Treatment anfragen ↗</a>
+</div></header>
+<main id="guestView" class="page">
+<section class="hero" id="home"><div class="hero-content"><p class="eyebrow">HOTEL ENGEL AM SEE · WELLNESS</p><h1>Willkommen in Ihrem<br><i>ENGEL SPA.</i></h1><div class="hero-line"></div><p>Ein Ort zum Ankommen, Abschalten und Auftanken. Entdecken Sie unsere Wellnessbereiche und gönnen Sie sich Ihre persönliche Auszeit.</p></div></section>
+<nav class="quick" aria-label="SPA-Bereiche">
+<a href="#experience"><span class="icon">♨</span><strong>Wasser & Wärme</strong><small>Pool, Sauna und Wärme</small></a>
+<a href="#experience"><span class="icon">⌂</span><strong>Ruhe & Rückzug</strong><small>Entspannung und Erholung</small></a>
+<a href="#treatments"><span class="icon">✧</span><strong>Treatments</strong><small>Massagen und Anwendungen</small></a>
+<a href="#experience"><span class="icon">◇</span><strong>Fitness</strong><small>Bewegung und Balance</small></a>
+<a href="#concierge"><span class="icon">♡</span><strong>SPA Concierge</strong><small>Ihre persönliche Anfrage</small></a>
+<a href="#faq"><span class="icon">?</span><strong>Gut zu wissen</strong><small>Öffnungszeiten und Hinweise</small></a>
+</nav>
+<section class="intro"><p class="eyebrow">IHRE AUSZEIT AM BODENSEE</p><h2>Zeit für sich. Zeit zum Wohlfühlen.</h2><p id="spaIntro">Ob ein paar entspannte Stunden im Wasser, wohltuende Wärme oder eine individuell abgestimmte Anwendung – im ENGEL SPA stehen Ihr Wohlbefinden und Ihre Erholung im Mittelpunkt.</p></section>
+<div class="content">
+<section class="section" id="experience"><div class="section-head"><p class="section-eyebrow">ENTDECKEN</p><h2>Unsere SPA-Bereiche</h2><p class="section-lead">Lernen Sie die verschiedenen Bereiche kennen und finden Sie Ihren persönlichen Lieblingsplatz.</p></div>
+<div class="cards">
+<article class="card"><div class="card-icon">♨</div><h3>Pool & Wasserwelt</h3><p>Genießen Sie wohltuende Momente im Wasser und lassen Sie den Alltag für eine Weile hinter sich.</p><span class="meta">Öffnungszeiten und Hinweise folgen</span><a class="cta" href="#faq">Mehr erfahren</a></article>
+<article class="card"><div class="card-icon">♨</div><h3>Sauna & Wärme</h3><p>Wärme, Ruhe und Zeit zum Durchatmen – entdecken Sie unsere Saunabereiche.</p><span class="meta">Informationen folgen</span><a class="cta" href="#faq">Mehr erfahren</a></article>
+<article class="card"><div class="card-icon">⌂</div><h3>Ruhebereiche</h3><p>Ein Rückzugsort zwischen den Anwendungen oder einfach für einen stillen Moment zwischendurch.</p><span class="meta">Bitte Ruhebereiche respektieren</span><a class="cta" href="#faq">SPA-Etikette</a></article>
+<article class="card"><div class="card-icon">◇</div><h3>Fitness & Bewegung</h3><p>Bleiben Sie in Bewegung und verbinden Sie Ihre Auszeit mit einer aktiven Pause.</p><span class="meta">Ausstattung folgt</span><a class="cta" href="#faq">Mehr erfahren</a></article>
+</div></section>
+<section class="section" id="treatments"><div class="section-head"><p class="section-eyebrow">ZEIT FÜR WOHLBEFINDEN</p><h2>Treatments & Massagen</h2><p class="section-lead">Wählen Sie eine Anwendung und senden Sie uns Ihre unverbindliche Anfrage. Unser Team meldet sich mit passenden Terminvorschlägen.</p></div>
+<div class="treatment-list" id="treatmentGrid">
+<article class="treatment"><span class="treatment-kicker">MASSAGE</span><h3>Entspannungsmassage</h3><p>Eine wohltuende Auszeit, um den Alltag hinter sich zu lassen.</p><span class="duration">Beispiel · 50 Min.</span></article>
+<article class="treatment"><span class="treatment-kicker">BEAUTY</span><h3>Gesichtsbehandlung</h3><p>Pflegende Aufmerksamkeit für ein frisches Hautgefühl.</p><span class="duration">Beispiel · 60 Min.</span></article>
+<article class="treatment"><span class="treatment-kicker">KÖRPER</span><h3>Körperritual</h3><p>Ein entspannendes Pflegeerlebnis von Kopf bis Fuß.</p><span class="duration">Beispiel · 75 Min.</span></article>
+</div><p class="muted" style="margin-top:16px">Die Anwendungen und Angaben sind zunächst Platzhalter und werden vor Veröffentlichung durch das freigegebene SPA-Angebot ersetzt.</p></section>
+<section class="section" id="faq"><div class="section-head"><p class="section-eyebrow">GUT ZU WISSEN</p><h2>Für Ihren SPA-Besuch</h2><p class="section-lead">Die wichtigsten Informationen für eine entspannte Zeit im ENGEL SPA.</p></div>
+<div class="cards">
+<article class="card"><div class="card-icon">◷</div><h3>Öffnungszeiten</h3><p>Die konkreten Öffnungszeiten der SPA-Bereiche werden hier nach Freigabe veröffentlicht.</p></article>
+<article class="card"><div class="card-icon">♡</div><h3>SPA-Etikette</h3><p>Bitte nehmen Sie Rücksicht auf andere Gäste und begegnen Sie den Ruhebereichen mit Achtsamkeit.</p></article>
+<article class="card"><div class="card-icon">✧</div><h3>Vor Ihrem Treatment</h3><p>Bitte finden Sie sich rechtzeitig vor Ihrem bestätigten Behandlungstermin ein.</p></article>
+<article class="card"><div class="card-icon">☎</div><h3>Fragen?</h3><p>Unser Team an der Rezeption hilft Ihnen gerne bei Fragen rund um Ihren SPA-Aufenthalt.</p></article>
+</div></section>
+</div>
+<section class="concierge-box" id="concierge"><p class="eyebrow">IHR ENGEL SPA CONCIERGE</p><h2>Ihre Auszeit. Unser Anliegen.</h2><p>Teilen Sie uns mit, welches Treatment Sie sich wünschen und wann es Ihnen am besten passt. Wir prüfen die Verfügbarkeit und melden uns persönlich mit passenden Terminvorschlägen. Ihre Anfrage ist noch keine verbindliche Reservierung.</p><button class="primary" type="button" id="openRequest">Treatment anfragen ↗</button></section>
+<footer class="footer">engel am See · Hotel Engel am See · ENGEL SPA</footer>
+</main>
+<div class="modal" id="requestModal" role="dialog" aria-modal="true" aria-labelledby="requestTitle"><div class="modal-box">
+<div class="modal-top"><h2 id="requestTitle">Ihre Treatment-Anfrage</h2><button class="close" type="button" id="closeRequest" aria-label="Schließen">×</button></div>
+<div class="modal-body"><p>Wir prüfen Ihre Wünsche und melden uns mit passenden Terminvorschlägen. Die Anfrage ist noch keine verbindliche Buchung.</p>
+<form class="request-form" id="requestForm">
+<label>Gewünschtes Treatment *<select id="treatment" name="treatment" required><option value="">Bitte auswählen</option><option>Entspannungsmassage</option><option>Gesichtsbehandlung</option><option>Körperritual</option><option>Ich bin noch unentschlossen</option></select></label>
+<div class="form-row"><label>Wunschdatum *<input type="date" id="date" name="date" required></label><label>Bevorzugte Tageszeit<select id="timePreference" name="timePreference"><option value="Flexibel">Flexibel</option><option>Vormittags</option><option>Mittags</option><option>Nachmittags</option><option>Abends</option></select></label></div>
+<label>Alternative Wünsche oder Uhrzeit<input id="alternative" name="alternative" placeholder="z. B. auch am Folgetag möglich"></label>
+<div class="form-row"><label>Vor- und Nachname *<input id="guestName" name="guestName" autocomplete="name" required></label><label>Zimmernummer *<input id="room" name="room" inputmode="numeric" required></label></div>
+<label>Weitere Wünsche (optional)<textarea id="message" name="message" rows="3" placeholder="Gibt es etwas, das wir wissen sollten?"></textarea></label>
+<label class="consent"><input type="checkbox" id="privacy" required><span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung dieser Anfrage verwendet werden. <a href="#privacyNote">Datenschutzhinweis</a>.</span></label>
+<button class="primary" id="sendRequest" type="submit">Anfrage senden ↗</button><p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p><p class="form-footnote">Mit dem Absenden wird eine unverbindliche Anfrage an unser Team übermittelt.</p>
+</form></div></div></div>
+<main id="adminView" class="admin-view"><div class="admin-wrap">
+<div class="admin-head"><div><p class="eyebrow">HOTEL ENGEL AM SEE</p><h1>ENGEL SPA · Team</h1><p>Interner Bereich für das Hotelteam</p></div><span class="admin-status" id="adminStatus">Team-Bereich</span></div>
+<div class="admin-card admin-login" id="loginPanel"><h2>Team-Anmeldung</h2><form id="loginForm"><label>E-Mail<input type="email" id="loginEmail" autocomplete="username" required></label><label>Passwort<input type="password" id="loginPassword" autocomplete="current-password" required></label><button class="primary" type="submit">Anmelden</button><p class="form-feedback" id="loginFeedback" role="status"></p></form></div>
+<div id="adminContent" hidden><div class="admin-tabs"><button class="active tab" data-tab="requests">Anfragen</button><button class="tab" data-tab="content">Inhalte</button></div>
+<section class="admin-panel active" id="requestsPanel"><div class="admin-card"><h2>SPA Concierge – eingehende Anfragen</h2><button class="cta" id="refreshRequests" type="button">Aktualisieren</button><div id="requestList"><p class="muted">Anfragen werden geladen …</p></div></div></section>
+<section class="admin-panel" id="contentPanel" hidden><div class="admin-card"><h2>Startseite bearbeiten</h2><form id="contentForm"><label>Einleitung<textarea id="editIntro" rows="4"></textarea></label><button class="primary" type="submit">Änderungen speichern</button><p class="form-feedback" id="contentFeedback" role="status"></p></form></div></section></div>
+<button class="cta" id="logoutButton" type="button" hidden>Abmelden</button></div></main>
+<script type="module" src="./app.js"></script>
+<script>
+const params=new URLSearchParams(location.search);
+if(params.has("team")){document.getElementById("guestView").hidden=true;document.getElementById("adminView").style.display="block";document.getElementById("siteHeader").style.display="none";document.title="ENGEL SPA · Team";}
+const modal=document.getElementById("requestModal");
+document.getElementById("openRequest").addEventListener("click",()=>modal.classList.add("open"));
+document.getElementById("closeRequest").addEventListener("click",()=>modal.classList.remove("open"));
+modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("open")});
+document.getElementById("date").min=new Date().toISOString().slice(0,10);
+document.querySelectorAll(".admin-tabs .tab").forEach(btn=>btn.addEventListener("click",()=>{
+document.querySelectorAll(".admin-tabs .tab").forEach(b=>b.classList.toggle("active",b===btn));
+document.getElementById("requestsPanel").hidden=btn.dataset.tab!=="requests";
+document.getElementById("contentPanel").hidden=btn.dataset.tab!=="content";
+}));
+</script>
 </body>
 </html>
