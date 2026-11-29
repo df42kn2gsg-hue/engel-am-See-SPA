@@ -1,0 +1,33 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Öffentliche Website-Inhalte dürfen gelesen werden; nur angemeldete Teammitglieder dürfen ändern.
+    match /spa/{document} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+
+    // Gäste dürfen Anfragen anlegen, aber niemals Anfragen anderer Gäste lesen oder verändern.
+    // Teammitglieder mit Firebase-Login dürfen die Anfragen lesen und verwalten.
+    match /spaRequests/{requestId} {
+      allow create: if
+        request.resource.data.keys().hasAll([
+          'treatment', 'requestedDate', 'timePreference',
+          'guestName', 'room', 'privacyAccepted', 'status', 'createdAt'
+        ]) &&
+        request.resource.data.guestName is string &&
+        request.resource.data.guestName.size() > 0 &&
+        request.resource.data.guestName.size() <= 120 &&
+        request.resource.data.room is string &&
+        request.resource.data.room.size() > 0 &&
+        request.resource.data.room.size() <= 20 &&
+        request.resource.data.treatment is string &&
+        request.resource.data.treatment.size() <= 160 &&
+        request.resource.data.message is string &&
+        request.resource.data.message.size() <= 1500 &&
+        request.resource.data.privacyAccepted == true &&
+        request.resource.data.status == 'Neu';
+      allow read, update, delete: if request.auth != null;
+    }
+  }
+}

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5f0">
+  <title>ENGEL SPA · Hotel Engel am See</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="#home" aria-label="ENGEL SPA Startseite">
+      <span class="wordmark-main">ENGEL</span><span class="wordmark-sub">SPA · AM SEE</span>
+    </a>
+    <nav class="main-nav" aria-label="Hauptnavigation">
+      <a href="#experience">Der SPA</a><a href="#treatments">Treatments</a><a href="#concierge">Anfrage</a>
+    </nav>
+    <a class="header-cta" href="#concierge">Treatment anfragen <span>↗</span></a>
+  </header>
+
+  <main id="guestView">
+    <section class="hero" id="home">
+      <div class="hero-image"></div>
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <p class="eyebrow">HOTEL ENGEL AM SEE · WELLNESS</p>
+        <h1>Ein Moment nur<br><em>für Sie.</em></h1>
+        <p class="hero-copy">Ankommen, loslassen und neue Energie finden. Entdecken Sie Ihre persönliche Auszeit im ENGEL SPA.</p>
+        <a class="light-button" href="#experience">SPA entdecken <span>↓</span></a>
+      </div>
+      <div class="hero-note">RUHE FINDEN. KRAFT SCHÖPFEN.</div>
+    </section>
+
+    <section class="intro-section section-wrap" id="experience">
+      <p class="eyebrow gold">IHRE AUSZEIT AM BODENSEE</p>
+      <h2>Raum für Ruhe.<br><em>Zeit für Sie.</em></h2>
+      <p class="intro-text" id="spaIntro">Gönnen Sie sich eine Pause vom Alltag. Im ENGEL SPA stehen Entspannung, Wohlbefinden und kleine Momente ganz für Sie im Mittelpunkt.</p>
+      <div class="experience-grid">
+        <article class="experience-card experience-pool">
+          <div><span>01</span><h3>Wasser & Wärme</h3><p>Entdecken Sie unsere Wasser- und Wärmebereiche.</p></div>
+        </article>
+        <article class="experience-card experience-relax">
+          <div><span>02</span><h3>Ruhe & Rückzug</h3><p>Finden Sie Ihren persönlichen Ort zum Durchatmen.</p></div>
+        </article>
+        <article class="experience-card experience-care">
+          <div><span>03</span><h3>Pflege & Behandlung</h3><p>Momente der Aufmerksamkeit für Körper und Geist.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="treatments-section" id="treatments">
+      <div class="section-wrap">
+        <div class="section-heading">
+          <div><p class="eyebrow gold">ZEIT FÜR WOHLBEFINDEN</p><h2>Unsere <em>Treatments</em></h2></div>
+          <p>Wählen Sie Ihre gewünschte Anwendung und senden Sie uns Ihre Anfrage ganz unkompliziert.</p>
+        </div>
+        <div class="treatment-grid" id="treatmentGrid">
+          <article class="treatment-card"><div class="treatment-photo photo-massage"></div><div class="treatment-info"><p class="eyebrow gold">MASSAGE</p><h3>Entspannungsmassage</h3><p>Eine wohltuende Auszeit, um den Alltag hinter sich zu lassen.</p><span>Beispiel · 50 Min.</span></div></article>
+          <article class="treatment-card"><div class="treatment-photo photo-face"></div><div class="treatment-info"><p class="eyebrow gold">BEAUTY</p><h3>Gesichtsbehandlung</h3><p>Pflegende Aufmerksamkeit für ein frisches Hautgefühl.</p><span>Beispiel · 60 Min.</span></div></article>
+          <article class="treatment-card"><div class="treatment-photo photo-body"></div><div class="treatment-info"><p class="eyebrow gold">KÖRPER</p><h3>Körperritual</h3><p>Ein entspannendes Pflegeerlebnis von Kopf bis Fuß.</p><span>Beispiel · 75 Min.</span></div></article>
+        </div>
+        <p class="content-note">Die dargestellten Anwendungen sind zunächst Platzhalter und werden vor Veröffentlichung durch das tatsächliche SPA-Angebot ersetzt.</p>
+      </div>
+    </section>
+
+    <section class="concierge-section" id="concierge">
+      <div class="concierge-copy">
+        <p class="eyebrow">IHR ENGEL SPA CONCIERGE</p>
+        <h2>Ihre Auszeit.<br><em>Unser Anliegen.</em></h2>
+        <p>Teilen Sie uns mit, welches Treatment Sie sich wünschen und wann es Ihnen am besten passt. Unser Team prüft die Möglichkeiten und meldet sich mit passenden Terminvorschlägen bei Ihnen.</p>
+        <p class="concierge-small">Ihre Anfrage ist noch keine verbindliche Terminreservierung.</p>
+      </div>
+      <form class="request-form" id="requestForm">
+        <div class="form-heading"><p class="eyebrow gold">TREATMENT-ANFRAGE</p><h3>Was dürfen wir für Sie tun?</h3></div>
+        <label>Gewünschtes Treatment <span>*</span>
+          <select id="treatment" name="treatment" required>
+            <option value="">Bitte auswählen</option>
+            <option>Entspannungsmassage</option><option>Gesichtsbehandlung</option><option>Körperritual</option><option>Ich bin noch unentschlossen</option>
+          </select>
+        </label>
+        <div class="form-row">
+          <label>Wunschdatum <span>*</span><input type="date" id="date" name="date" required></label>
+          <label>Bevorzugte Tageszeit<select id="timePreference" name="timePreference"><option value="Flexibel">Flexibel</option><option>Vormittags</option><option>Mittags</option><option>Nachmittags</option><option>Abends</option></select></label>
+        </div>
+        <label>Alternative Wünsche oder Uhrzeit (optional)<input id="alternative" name="alternative" placeholder="z. B. auch am Folgetag möglich"></label>
+        <div class="form-row">
+          <label>Vor- und Nachname <span>*</span><input id="guestName" name="guestName" autocomplete="name" required></label>
+          <label>Zimmernummer <span>*</span><input id="room" name="room" inputmode="numeric" required></label>
+        </div>
+        <label>Weitere Wünsche (optional)<textarea id="message" name="message" rows="3" placeholder="Gibt es etwas, das wir wissen sollten?"></textarea></label>
+        <label class="consent"><input type="checkbox" id="privacy" required><span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung dieser Anfrage verwendet werden. <a href="#privacyNote">Datenschutzhinweis</a>.</span></label>
+        <button class="dark-button" id="sendRequest" type="submit">Anfrage senden <span>↗</span></button>
+        <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
+        <p class="form-footnote">Mit dem Absenden wird eine unverbindliche Anfrage an unser Team übermittelt.</p>
+      </form>
+    </section>
+
+    <section class="closing-section section-wrap">
+      <p class="eyebrow gold">HOTEL ENGEL AM SEE</p><h2>Gönnen Sie sich<br><em>einen Moment.</em></h2>
+      <a class="outline-button" href="#concierge">Treatment anfragen <span>↗</span></a>
+    </section>
+    <section class="privacy-note section-wrap" id="privacyNote"><strong>Datenschutzhinweis – Platzhalter</strong><p>Vor dem Livegang muss hier die mit dem Hotel abgestimmte Datenschutzerklärung zur Verarbeitung und Speicherung von SPA-Anfragen hinterlegt werden.</p></section>
+  </main>
+
+  <main id="adminView" class="admin-view" hidden>
+    <section class="admin-shell">
+      <div class="admin-top"><div><p class="eyebrow gold">HOTEL ENGEL AM SEE</p><h1>ENGEL SPA <em>· Team</em></h1></div><button id="logoutButton" class="outline-button" hidden>Abmelden</button></div>
+      <div class="admin-login panel" id="loginPanel"><h2>Team-Anmeldung</h2><p>Dieser Bereich ist ausschließlich für das Hotelteam bestimmt.</p><form id="loginForm"><label>E-Mail<input type="email" id="loginEmail" autocomplete="username" required></label><label>Passwort<input type="password" id="loginPassword" autocomplete="current-password" required></label><button class="dark-button" type="submit">Anmelden</button><p class="form-feedback" id="loginFeedback" role="status"></p></form></div>
+      <div id="adminContent" hidden>
+        <div class="admin-tabs"><button class="tab active" data-tab="requests">Anfragen</button><button class="tab" data-tab="content">Inhalte</button></div>
+        <section class="panel admin-panel" id="requestsPanel"><div class="panel-heading"><div><p class="eyebrow gold">EINGEHENDE ANFRAGEN</p><h2>SPA Concierge</h2></div><button class="outline-button" id="refreshRequests">Aktualisieren</button></div><div id="requestList"><p class="muted">Anfragen werden geladen …</p></div></section>
+        <section class="panel admin-panel" id="contentPanel" hidden><p class="eyebrow gold">WEBSITE-INHALTE</p><h2>Startseite bearbeiten</h2><form id="contentForm"><label>Einleitung<textarea id="editIntro" rows="4"></textarea></label><button class="dark-button" type="submit">Änderungen speichern</button><p class="form-feedback" id="contentFeedback" role="status"></p></form><p class="muted">Die Treatment-Texte und Preise werden im nächsten Ausbauschritt ebenfalls hier editierbar gemacht.</p></section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><span class="footer-brand">ENGEL SPA</span><span>HOTEL ENGEL AM SEE</span><span>© <span id="year"></span></span></footer>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
